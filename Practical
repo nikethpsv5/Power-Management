@@ -1,1 +1,68 @@
-hi
+Sleep and Wake-Up Validation
+
+Days 11–13
+
+Requirement
+
+The STM32 must enter Sleep mode and wake when the user presses a button.
+
+Hardware
+STM32F303 Discovery
+PA0: USER button
+PE9: LED
+
+No additional external components are needed for the basic exercise.
+
+Implementation plan
+
+Day 11: Sleep mode
+
+Understand the following instruction:
+
+__WFI();
+
+It means Wait For Interrupt.
+
+For this exercise, configure ordinary Sleep mode rather than deep sleep.
+
+Day 12: Wake-up using PA0
+
+Configure PA0 as an external interrupt input.
+Suggested application behavior:
+
+  1.Turn ON PE9 to indicate active mode.
+  2.Turn OFF PE9 before sleeping.
+  3.Execute __WFI().
+  4.Press PA0.
+  5.EXTI interrupt wakes the processor.
+  6.Turn ON PE9 again.
+
+The PA0 interrupt must be correctly configured and enabled. Simply polling PA0 is not sufficient for this 
+interrupt-driven wake-up exercise.
+
+Day 13: Functional validation
+
+Test	                Expected result
+Initial execution	    LED indicates active state
+Enter Sleep mode	    CPU stops normal instruction execution
+Press PA0	            Interrupt wakes CPU
+Resume execution	    LED turns ON
+Repeat sleep/wake	    Behavior remains consistent
+
+Important: An LED turning OFF does not prove that the processor entered Sleep mode. 
+Use the debugger and relevant state information to support your validation. Measuring actual 
+power reduction requires appropriate current-measurement hardware.
+
+PSV debugging scenario
+Failure: STM32 enters Sleep mode but does not wake when PA0 is pressed.
+
+Debugging approach:
+
+  1.Verify PA0 GPIO configuration.
+  2.Verify EXTI interrupt configuration.
+  3.Check NVIC interrupt enable.
+  4.Check interrupt pending flags.
+  5.Verify the interrupt handler executes.
+  6.Check whether execution resumes after __WFI().
+
+Interview takeaway: You can explain how you investigated an interrupt-driven wake-up failure.
