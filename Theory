@@ -1,1 +1,5 @@
-hi
+Day	Topic	What you should understand
+1	Power management basics ----->	Active, Sleep, Stop and Standby modes
+2	Sleep and wake-up	-------> WFI instruction, interrupts, wake-up sources
+3	Real PSV scenarios ---->	Reset failure and wake-up failure debugging
+4	Interview revision ----->	Explain two scenarios and their debugging approach
