@@ -3,3 +3,12 @@ Day	Topic	What you should understand
 2	Sleep and wake-up	-------> WFI instruction, interrupts, wake-up sources
 3	Real PSV scenarios ---->	Reset failure and wake-up failure debugging
 4	Interview revision ----->	Explain two scenarios and their debugging approach
+
+4. What is Sleep mode?
+
+A low-power operating mode in which the processor can stop executing instructions until
+an appropriate wake-up condition occurs.
+
+5. What is WFI?
+
+Wait For Interrupt. It allows the processor to enter sleep while waiting for an interrupt.
