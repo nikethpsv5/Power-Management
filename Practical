@@ -66,3 +66,6 @@ Debugging approach:
   6.Check whether execution resumes after __WFI().
 
 Interview takeaway: You can explain how you investigated an interrupt-driven wake-up failure.
+
+https://youtu.be/2rKcsGkCG0s
+
