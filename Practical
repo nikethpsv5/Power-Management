@@ -100,6 +100,25 @@ HAL_Delay(1000);
 
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 Sleep mode -wakeup ->interup->sleep mode 
+Step 1
+Normal mode
+
+LED PE9 OFF, UART message displayed
+
+Step 2
+Sleep mode
+
+After 5 seconds, LED PE9 turns ON to indicate sleep.
+
+Step 3
+Press User Button
+
+External interrupt wakes up the MCU.
+
+Step 4
+Wake-up mode
+
+LED blinks 20 times and UART displays wake-up message.
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
     if(GPIO_Pin == GPIO_PIN_0)
