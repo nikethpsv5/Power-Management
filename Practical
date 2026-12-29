@@ -74,7 +74,7 @@ Interview takeaway: You can explain how you investigated an interrupt-driven wak
 we will use STOP mode and wakeup using RTC Alarm and also External Interrupts.
 We will start in RUN mode for 5 seconds indicated by the Green LED on and then enter STOP mode.
 When the system exits STOP mode back to RUN mode it will be indicated by the Green LED flashing
-this is code genration part 
+this is code genration part -with HAL code
 /*USER CODE BEGIN 2*/
 //RUN MODE
 
@@ -96,6 +96,70 @@ while(1)
 HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
 HAL_Delay(1000);
 
-/*USER CODE END WHILE*/
+/*USER CODE END WHILE*/.
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+Sleep mode -wakeup ->interup->sleep mode 
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if(GPIO_Pin == GPIO_PIN_0)
+    {
+        wakeup_flag = 1;
+    }
+}
+char *str = {0};
+uint8_t Rx_data;
+
+// SleepOnExit will be applicable when the MCU is wake up by UART
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    HAL_UART_Receive_IT(huart, &Rx_data, 1);
+}
+-----
+  /* USER CODE BEGIN 2 */
+
+  HAL_UART_Receive_IT(&huart1, &Rx_data, 1);
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+	  str = "Going into Sleep MODE in 5 seconds\r\n";
+
+	  HAL_UART_Transmit(&huart1, (uint8_t *)str,
+	                    strlen(str), HAL_MAX_DELAY);
+
+	  HAL_GPIO_WritePin(GPIOE, GPIO_PIN_9, GPIO_PIN_RESET);
+
+	  HAL_Delay(5000);
+
+	  wakeup_flag = 0;
+
+	  HAL_SuspendTick();
+
+	  HAL_GPIO_WritePin(GPIOE, GPIO_PIN_9, GPIO_PIN_SET);
+
+	  /* Enter Sleep Mode */
+	  HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON,
+	                         PWR_SLEEPENTRY_WFI);
+
+	  HAL_ResumeTick();
+
+	  str = "WakeUP from Sleep MODE\r\n";
+
+	  HAL_UART_Transmit(&huart1, (uint8_t *)str,
+	                    strlen(str), HAL_MAX_DELAY);
+
+	  for(int i = 0; i < 20; i++)
+	  {
+	      HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_9);
+	      HAL_Delay(100);
+	  }
+
 
 
